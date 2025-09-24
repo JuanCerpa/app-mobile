@@ -1,0 +1,61 @@
+:root {
+  --card-bg: #ffffff;
+  --accent: #3880ff;
+}
+
+ion-content.register-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(180deg, #f6f9ff 0%, #ffffff 100%);
+}
+
+.card {
+  width: 100%;
+  max-width: 820px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(57, 69, 88, 0.08);
+  padding: 20px;
+}
+
+.title {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  text-align: center;
+  color: #222;
+}
+
+.error {
+  color: #c0392b;
+  font-size: 12px;
+  margin: 6px 12px 0 12px;
+}
+
+.image-row .image-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(56,128,255,0.08);
+  color: var(--accent);
+}
+
+.image-row input[type="file"] {
+  display: none;
+}
+
+.preview img {
+  width: 100%;
+  max-width: 200px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .card { padding: 14px; }
+  .title { font-size: 18px; }
+}

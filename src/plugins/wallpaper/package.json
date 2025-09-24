@@ -1,0 +1,21 @@
+
+{
+  "name": "wallpaper-plugin",
+  "version": "1.0.0",
+  "description": "Capacitor plugin para establecer wallpapers",
+  "main": "dist/plugin.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "npm run clean && tsc",
+    "clean": "rm -rf ./dist",
+    "watch": "tsc --watch"
+  },
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^5.0.0"
+  }
+}

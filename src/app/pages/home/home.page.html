@@ -1,0 +1,126 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-avatar *ngIf="userId">
+        <img *ngIf="getProfileImage()" [src]="getProfileImage()" alt="profile" />
+      </ion-avatar>
+    </ion-buttons>
+    <ion-title>Galería de Imágenes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="medium" (click)="logout()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Sección para subir imágenes -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Subir Nueva Imagen</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <input #fileInput id="fileInput" type="file" (change)="onFileSelected($event)" accept="image/*" style="display:none" />
+      <ion-button expand="block" (click)="fileInput.click()" [disabled]="isUploading" class="ion-margin-top">
+        Seleccionar Imagen
+      </ion-button>
+      <ion-button expand="block" color="primary" (click)="subirImagen()" [disabled]="!selectedFile || isUploading" class="ion-margin-top">
+        {{ isUploading ? 'Subiendo...' : 'Subir Imagen' }}
+      </ion-button>
+
+      <div class="mobile-actions">
+        <ion-button expand="block" color="tertiary" (click)="takePhoto()">Tomar Foto</ion-button>
+        <ion-button expand="block" color="secondary" (click)="applySelectedAs('home')">Aplicar como Principal</ion-button>
+        <ion-button expand="block" color="secondary" (click)="applySelectedAs('lock')">Aplicar como Bloqueo</ion-button>
+        <ion-button expand="block" color="secondary" (click)="applySelectedAs('both')">Aplicar Ambos</ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Fondo actual -->
+  <ion-card *ngIf="fondoActual" class="current-background">
+    <ion-card-header>
+      <ion-card-title>Fondo Actual</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="current-bg-container">
+        <ion-img [src]="fondoActual.url" [alt]="fondoActual.nombre" class="current-bg-image"></ion-img>
+        <div class="current-bg-info">
+          <p><strong>{{ fondoActual.nombre }}</strong></p>
+          <ion-button fill="clear" color="danger" (click)="quitarFondo()">
+            <ion-icon slot="start" name="close-circle"></ion-icon>
+            Quitar Fondo
+          </ion-button>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de imágenes -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Mis Imágenes</ion-card-title>
+      <ion-button fill="clear" (click)="cargarImagenes()" [disabled]="isLoading">
+        <ion-icon slot="start" name="refresh"></ion-icon>
+        {{ isLoading ? 'Cargando...' : 'Actualizar' }}
+      </ion-button>
+    </ion-card-header>
+  </ion-card>
+
+  <!-- Grid de imágenes -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner></ion-spinner>
+    <p>Cargando imágenes...</p>
+  </div>
+
+  <div *ngIf="!isLoading && imagenes.length === 0" class="empty-state">
+    <ion-icon name="images-outline" size="large"></ion-icon>
+    <p>No hay imágenes subidas aún</p>
+  </div>
+
+  <ion-grid *ngIf="!isLoading && imagenes.length > 0">
+    <ion-row>
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let imagen of imagenes">
+        <ion-card [class.current-background-card]="esFondoActual(imagen)" [class.selected]="selectedImage?.path === imagen.path" (click)="selectImage(imagen)">
+          <ion-img 
+            [src]="imagen.url" 
+            [alt]="imagen.nombre"
+            (ionImgWillLoad)="onImageLoading(imagen)"
+            (ionError)="onImageError(imagen)">
+          </ion-img>
+          
+          <ion-card-header>
+            <ion-card-title>{{ imagen.nombre }}</ion-card-title>
+            <ion-card-subtitle>
+              Subida: {{ imagen.fechaCreacion | date:'medium' }}
+            </ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <div class="image-actions">
+              <ion-button fill="clear" color="primary" (click)="descargarImagen(imagen)">
+                <ion-icon slot="start" name="download"></ion-icon>
+                Descargar
+              </ion-button>
+              
+              <ion-button 
+                fill="solid" 
+                [color]="esFondoActual(imagen) ? 'success' : (selectedImage?.path === imagen.path ? 'primary' : 'secondary')" 
+                (click)="abrirOpcionesFondo(imagen)">
+                <ion-icon 
+                  slot="start" 
+                  [name]="esFondoActual(imagen) ? 'checkmark-circle' : 'image'">
+                </ion-icon>
+                {{ esFondoActual(imagen) ? 'Fondo Actual' : (selectedImage?.path === imagen.path ? 'Seleccionada' : 'Establecer como Fondo') }}
+              </ion-button>
+              
+              <ion-button fill="clear" color="danger" (click)="eliminarImagen(imagen)">
+                <ion-icon slot="start" name="trash"></ion-icon>
+                Eliminar
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

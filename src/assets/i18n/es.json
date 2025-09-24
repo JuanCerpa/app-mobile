@@ -1,0 +1,9 @@
+{
+  "LOGIN": {
+    "TITLE": "Iniciar sesión",
+    "EMAIL": "Correo",
+    "PASSWORD": "Contraseña",
+    "BUTTON": "Entrar",
+    "NO_ACCOUNT": "¿No tienes cuenta?"
+  }
+}

@@ -1,0 +1,132 @@
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+
+  ion-spinner {
+    margin-bottom: 1rem;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+}
+
+.image-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  ion-button {
+    margin: 0;
+  }
+}
+
+.current-background-card {
+  border: 2px solid var(--ion-color-success);
+  box-shadow: 0 0 10px rgba(var(--ion-color-success-rgb), 0.3);
+}
+
+.current-background {
+  background: rgba(var(--ion-color-success-rgb), 0.1);
+  
+  .current-bg-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    
+    .current-bg-image {
+      width: 140px;
+      height: 90px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    
+    .current-bg-info {
+      flex: 1;
+    }
+  }
+}
+
+ion-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+ion-card {
+  --background: rgba(var(--ion-background-color-rgb), 0.9);
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+input[type="file"] {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--ion-color-medium);
+  border-radius: 8px;
+  background: var(--ion-background-color);
+}
+
+
+@media (max-width: 480px) {
+  .current-bg-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .image-actions {
+    justify-content: center;
+  }
+
+  ion-card {
+    margin: 0 6px 12px 6px;
+  }
+}
+
+
+/* Mejorar legibilidad cuando hay fondo */
+:host-context(ion-app.has-custom-background) {
+  ion-card, ion-item {
+    --background: rgba(var(--ion-background-color-rgb), 0.95) !important;
+  }
+}
+
+/* Floating upload button for quick access */
+.fab-upload {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+/* Card image sizing */
+ion-card ion-img {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  height: 160px;
+}
+
+@media (max-width: 420px) {
+  ion-card ion-img { height: 140px; }
+}
